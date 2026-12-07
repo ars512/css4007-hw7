@@ -1,0 +1,19 @@
+player_sum,dealer_1,dealer_2,dealer_3,dealer_4,dealer_5,dealer_6,dealer_7,dealer_8,dealer_9,dealer_10
+4,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+5,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+6,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+7,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+8,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+9,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+10,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+11,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+12,NA,NA,NA,NA,NA,NA,1.000 (n=1),NA,NA,NA
+13,NA,NA,NA,1.000 (n=1),NA,NA,1.000 (n=1),-1.000 (n=1),NA,NA
+14,NA,NA,-1.000 (n=1),NA,NA,1.000 (n=1),NA,NA,NA,NA
+15,NA,NA,NA,NA,NA,NA,1.000 (n=1),NA,-1.000 (n=1),NA
+16,NA,NA,1.000 (n=1),NA,NA,-1.000 (n=1),-1.000 (n=1),NA,NA,1.000 (n=1)
+17,NA,NA,-1.000 (n=1),NA,NA,NA,NA,1.000 (n=1),NA,0.000 (n=1)
+18,-1.000 (n=1),NA,NA,NA,NA,1.000 (n=1),1.000 (n=1),NA,NA,NA
+19,NA,NA,1.000 (n=1),NA,NA,NA,0.000 (n=2),-1.000 (n=1),NA,-1.000 (n=1)
+20,NA,NA,1.000 (n=1),NA,NA,NA,1.000 (n=1),NA,NA,NA
+21,0.000 (n=1),NA,NA,1.000 (n=1),1.000 (n=1),1.000 (n=1),NA,1.000 (n=1),NA,0.667 (n=3)
