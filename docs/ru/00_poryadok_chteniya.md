@@ -5,6 +5,7 @@
 | Шаг | Файл | Зачем |
 |---|---|---|
 | 1 | [01_sut_proekta.md](01_sut_proekta.md) | Понять, **что вообще за проект**, что такое обучение с подкреплением и что мы сделали |
+| 1б | [01b_chetyre_metoda_podrobno.md](01b_chetyre_metoda_podrobno.md) | **Чем отличаются четыре метода** — подробно, с примерами на наших данных |
 | 2 | [02_submission_chast_1.md](02_submission_chast_1.md) | Читать [SUBMISSION.md](../../SUBMISSION.md) **от начала до Части B** (с пояснениями) |
 | 3 | [03_tetrad_chto_pisat.md](03_tetrad_chto_pisat.md) | **Всё, что надо переписать в тетрадь** — прямо по листам, с цифрами и стрелками. Это единственный файл для тетради |
 | 4 | [04_submission_chast_2.md](04_submission_chast_2.md) | Продолжить SUBMISSION.md: Части C и D, итоги |
