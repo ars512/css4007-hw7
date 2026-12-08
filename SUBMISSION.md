@@ -73,11 +73,11 @@ All 45 compared values agree to ≤ 3e-17; no discrepancies beyond float roundin
 | Q-learning | E,stick | pass 2 | 0.0000000000 | 0.0000000000 | 0.0e+00 | float rounding only |
 | Q-learning | E,hit | pass 2 | 0.0000000000 | 0.0000000000 | 0.0e+00 | float rounding only |
 
-### Выводы по Части C
-- Программа воспроизвела бумажные расчёты по всем четырём методам: сравнено 45 значений (V1 и V2 модели, возвраты Monte Carlo, V после двух проходов TD(0), Q после двух проходов Q-learning).
-- Наибольшая разность — 3·10⁻¹⁷: это округление чисел с плавающей точкой, а не ошибка алгоритма. Значит, формулы и порядок обновлений реализованы верно.
-- Итоговые таблицы методов различаются (для A: −0.33 у модели и Monte Carlo, −0.14 у TD, Q(A,hit) = −0.139), потому что данных всего 4 игры, а TD и Q-learning сдвигают оценку на 10% за шаг и после двух проходов ещё «помнят» нулевое начало.
-- Повтор заданных игр проверяет арифметику обновлений, но не выбор ходов и не исследование.
+### Conclusions for Part C
+- The program reproduced the paper calculations for all four methods: 45 values compared (model V1 and V2, Monte Carlo returns, TD(0) values after two passes, Q-learning values after two passes).
+- The largest difference is 3e-17, which is floating-point rounding, not an algorithm error. The formulas and the update order are therefore implemented correctly.
+- The final tables of the methods differ (for A: -0.33 for the model and Monte Carlo, -0.14 for TD, Q(A,hit) = -0.139) because there are only 4 games, and TD and Q-learning move an estimate by only 10% per step, so after two passes they still carry the zero initialization.
+- Replaying the supplied games checks the update arithmetic; it does not test action selection or exploration.
 
 ## Part D — Simulated games
 
@@ -133,19 +133,19 @@ Cut-offs: 0 anywhere (training or evaluation); no games excluded.
   ε=0.2 was better in seeds 11 and 22 and ε=0 in seed 33, with differences (~0.01) comparable to the sampling noise of 10,000 games (s.e. ≈ 0.01), so I do not claim either ε is better. All values are negative:
   Blackjack favours the dealer, and finite training guarantees nothing — here it improved, but it was not tested beyond these 3 seeds.
 
-### Выводы по Части D
-**Фиксированная политика (hit до 20):**
-- Модель сходилась за 5–12 кругов пересчёта; пропусков из-за недостающих следующих состояний нет; не посещённые ситуации помечены NA, а не нулями.
-- Model-based и Monte Carlo почти совпадают на частых ситуациях ((20,6,без туза), 10 000 игр: 0.662 и 0.662): оба усредняют одни и те же данные.
-- TD(0) отличается: постоянный шаг α = 0.1 тянет оценку к нулю на малых данных и оставляет шум ((18,10,без туза): −0.94 у TD против −0.74 у Monte Carlo).
-- Редкие ситуации (1–3 посещения) оцениваются плохо всеми методами; с ростом числа игр оценки сближаются. Эталонных значений в задании нет, поэтому точность методов не ранжируется.
-- Сам эталон проигрывает: средняя награда около −0.35.
+### Conclusions for Part D
+**Fixed policy (hit below 20):**
+- The model converged in 5-12 sweeps; no values were affected by missing successor information; unvisited states are marked NA, not filled with zeros.
+- Model-based and Monte Carlo nearly agree at frequent states ((20,6,no ace), 10,000 games: 0.662 and 0.662): both average the same data.
+- TD(0) differs: the constant step size alpha = 0.1 pulls estimates toward zero on little data and keeps noise ((18,10,no ace): -0.94 for TD versus -0.74 for Monte Carlo).
+- Rare states (1-3 visits) are estimated poorly by all methods; estimates converge as games accumulate. No exact reference values are supplied, so accuracy of the methods is not ranked.
+- The baseline itself loses: mean reward about -0.35.
 
 **Q-learning:**
-- На всех трёх сидах и при обоих значениях ε Q-learning улучшил результат с примерно −0.35 (эталон) до примерно −0.07. Неудачных сидов нет.
-- Результат всё равно отрицательный: у дилера преимущество.
-- ε = 0.2 и ε = 0 статистически неразличимы (разница около 0.01 сравнима с шумом ±0.01 на 10 000 игр); в сидах 11 и 22 чуть лучше ε = 0.2, в сиде 33 чуть лучше ε = 0.
-- Туз влияет на решения: с «мягкой» рукой выгодно брать карту при больших суммах (сид 11, ε = 0: 17 с тузом — hit против всех карт дилера, 17 без туза — в основном stick).
-- Редкие пары «ситуация + ход» имеют мало проб, их Q шумные; нулевая оценка непробованного хода не доказывает, что он хорош.
-- Обрывов по лимиту 100 действий не было; исключённых игр нет.
-- Конечное обучение улучшение не гарантирует: здесь оно получилось на трёх сидах, дальше не проверялось.
+- On all three seeds and for both epsilon values, Q-learning improved the mean reward from about -0.35 (baseline) to about -0.07. There were no failed seeds.
+- The result is still negative: the dealer has the advantage.
+- Epsilon 0.2 and epsilon 0 are statistically indistinguishable (a difference of about 0.01 is comparable to the +/-0.01 noise of 10,000 games); epsilon 0.2 is slightly better on seeds 11 and 22, epsilon 0 on seed 33.
+- The usable ace affects decisions: with a soft hand it pays to hit at higher totals (seed 11, epsilon 0: soft 17 hits against every dealer card, hard 17 mostly sticks).
+- Rare state-action pairs have few samples and noisy Q-values; a zero estimate for an untried action does not show that it is good.
+- No games hit the 100-action safety limit; no games were excluded.
+- Finite training does not guarantee improvement: here it improved on three seeds, and nothing beyond that was tested.
