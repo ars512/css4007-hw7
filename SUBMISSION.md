@@ -79,6 +79,18 @@ All 45 compared values agree to ≤ 3e-17; no discrepancies beyond float roundin
 - The final tables of the methods differ (for A: -0.33 for the model and Monte Carlo, -0.14 for TD, Q(A,hit) = -0.139) because there are only 4 games, and TD and Q-learning move an estimate by only 10% per step, so after two passes they still carry the zero initialization.
 - Replaying the supplied games checks the update arithmetic; it does not test action selection or exploration.
 
+**Final values (summary table).**
+
+| Method | Final result | A | B | C | D | E |
+|---|---|---|---|---|---|---|
+| Model-based (sweep 2) | V | -0.33333 | 0.00000 | 0.00000 | 0.00000 | 0.00000 |
+| Monte Carlo (final) | V | -0.33333 | 0.00000 | 0.00000 | 0.00000 | 0.00000 |
+| TD(0) (pass 2) | V | -0.14003 | -0.01810 | 0.00000 | 0.00000 | 0.00000 |
+| Q-learning (pass 2) | Q(stick) / Q(hit) | 0.00000 / -0.13922 | -0.01810 / 0.00000 | 0.00000 / 0.00000 | 0.00000 / 0.00000 | 0.00000 / 0.00000 |
+| Q-learning greedy action | | stick | hit | tie | tie | tie |
+
+Paper and program agree on every row (max difference 3e-17); counts for Monte Carlo: A 3, B 2, C/D/E 1.
+
 ## Part D — Simulated games
 
 ### Fixed-policy value estimates
@@ -134,6 +146,23 @@ Cut-offs: 0 anywhere (training or evaluation); no games excluded.
   Blackjack favours the dealer, and finite training guarantees nothing — here it improved, but it was not tested beyond these 3 seeds.
 
 ### Conclusions for Part D
+
+**Summary table: fixed-policy evaluation.**
+
+| Seed | Baseline W / L / D (10,000 games) | Mean reward | Model sweeps to converge (100 / 1,000 / 10,000 games) | States seen at 10,000 games | Cut-offs |
+|---|---|---|---|---|---|
+| 11 | 2991 / 6415 / 594 | -0.3424 | 6/12/11 (all converged) | 280 | 0 |
+| 22 | 2940 / 6447 / 613 | -0.3507 | 6/10/11 (all converged) | 280 | 0 |
+| 33 | 2904 / 6489 / 607 | -0.3585 | 5/11/11 (all converged) | 280 | 0 |
+
+**Summary table: Q-learning versus baseline (mean reward over 10,000 evaluation games).**
+
+| Seed | Baseline | Q-learning eps 0.2 | Improvement | Q-learning eps 0 | Improvement |
+|---|---|---|---|---|---|
+| 11 | -0.3500 | -0.0690 | +0.2810 | -0.0798 | +0.2702 |
+| 22 | -0.3546 | -0.0638 | +0.2908 | -0.0748 | +0.2798 |
+| 33 | -0.3546 | -0.0763 | +0.2783 | -0.0650 | +0.2896 |
+
 **Fixed policy (hit below 20):**
 - The model converged in 5-12 sweeps; no values were affected by missing successor information; unvisited states are marked NA, not filled with zeros.
 - Model-based and Monte Carlo nearly agree at frequent states ((20,6,no ace), 10,000 games: 0.662 and 0.662): both average the same data.
